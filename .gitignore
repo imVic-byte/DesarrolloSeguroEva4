@@ -1,0 +1,28 @@
+# Dependencias y compilados
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Secretos: nunca a Git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Se versionan explicitamente (el repo de la U2 los excluia):
+!Dockerfile
+!.dockerignore
+!docker-compose.yml
+!*.sh
+# package-lock.json NO se ignora: Jenkins lo necesita para "npm ci"

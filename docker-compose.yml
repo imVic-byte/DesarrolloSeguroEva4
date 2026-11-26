@@ -1,0 +1,27 @@
+# PostgreSQL local para desarrollo. Uso:  docker compose up -d
+# La primera vez ejecuta database/01_schema.sql, 02_seed.sql y 03_app_user.sh.
+# Para reiniciar la BD desde cero, ver la seccion "Reiniciar la base de datos" del README.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: pnk-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pnksecurity
+      POSTGRES_USER: ${POSTGRES_USER:-pnk_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD en .env}
+      PNK_APP_PASSWORD: ${PNK_APP_PASSWORD:?Defina PNK_APP_PASSWORD en .env}
+    ports:
+      # Solo accesible desde este computador (127.0.0.1), nunca desde la red
+      - "127.0.0.1:${PG_PORT:-5432}:5432"
+    volumes:
+      - pnk_pgdata:/var/lib/postgresql/data
+      - ./database:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d pnksecurity"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pnk_pgdata:

@@ -1,0 +1,15 @@
+-- Version manual de 03_app_user.sh para RDS: conectarse con el usuario maestro a la BD pnksecurity
+-- (psql -h <endpoint-rds> -U postgres -d pnksecurity -f 03_app_user.sql.example) tras cambiar la contrasena.
+CREATE ROLE pnk_app_user WITH LOGIN PASSWORD 'CAMBIAR_POR_CONTRASENA_SEGURA'
+  NOSUPERUSER NOCREATEDB NOCREATEROLE NOINHERIT;
+
+REVOKE ALL ON SCHEMA public FROM PUBLIC;
+GRANT CONNECT ON DATABASE pnksecurity TO pnk_app_user;
+GRANT USAGE ON SCHEMA public TO pnk_app_user;
+
+-- Catalogo: solo lectura
+GRANT SELECT ON direcciones, restaurantes, cartas, categorias, items TO pnk_app_user;
+-- Datos que la API crea/modifica (sin DELETE, sin DDL)
+GRANT SELECT, INSERT ON usuarios, comentarios, pedido_items TO pnk_app_user;
+GRANT SELECT, INSERT, UPDATE (estado) ON pedidos TO pnk_app_user;
+GRANT USAGE, SELECT ON SEQUENCE usuarios_id_seq, comentarios_id_seq, pedidos_id_seq TO pnk_app_user;

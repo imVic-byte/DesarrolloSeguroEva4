@@ -1,0 +1,6 @@
+# Los scripts que corren dentro de contenedores Linux deben tener fin de linea LF
+# (si Git en Windows los convierte a CRLF, el contenedor de PostgreSQL falla al iniciar).
+*.sh        text eol=lf
+*.sql       text eol=lf
+Dockerfile  text eol=lf
+Jenkinsfile text eol=lf
