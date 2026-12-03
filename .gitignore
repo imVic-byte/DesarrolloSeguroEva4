@@ -26,3 +26,5 @@ Thumbs.db
 !docker-compose.yml
 !*.sh
 # package-lock.json NO se ignora: Jenkins lo necesita para "npm ci"
+
+test-results/
