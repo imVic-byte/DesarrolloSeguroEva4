@@ -20,7 +20,7 @@ pipeline {
 
     environment {
         DEPLOY_HOST  = '10.0.131.144'
-        PUBLIC_URL   = 'https://pnk-alb-2013802348.us-east-1.elb.amazonaws.com'
+        PUBLIC_URL   = 'https://eva4-ds.imvic.cl'
         DEPLOY_USER  = 'deploy'
         NODE_OPTIONS = '--max-old-space-size=384'
     }
@@ -91,9 +91,9 @@ pipeline {
                     curl --fail -sS "http://$DEPLOY_HOST/" > /dev/null
                     curl --fail -sS "http://$DEPLOY_HOST/api/health"
                     test "$(curl -fsS http://$DEPLOY_HOST/version.txt)" = "$COMMIT"
-                    # 2) Por la URL publica HTTPS del ALB (-k solo por el certificado autofirmado)
-                    curl -kfsS "$PUBLIC_URL/api/health"
-                    test "$(curl -kfsS $PUBLIC_URL/version.txt)" = "$COMMIT"
+                    # 2) Por la URL publica HTTPS del ALB (certificado publico ACM)
+                    curl -fsS "$PUBLIC_URL/api/health"
+                    test "$(curl -fsS $PUBLIC_URL/version.txt)" = "$COMMIT"
                     echo "Version $COMMIT publicada en $PUBLIC_URL"
                 '''
             }
