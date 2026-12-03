@@ -19,8 +19,8 @@ pipeline {
     }
 
     environment {
-        DEPLOY_HOST  = 'CAMBIAR_IP_PRIVADA_APP'        // ej. 10.0.144.25
-        PUBLIC_URL   = 'https://CAMBIAR_DNS_DEL_ALB'   // ej. https://pnk-alb-123.us-east-1.elb.amazonaws.com
+        DEPLOY_HOST  = '10.0.131.144'
+        PUBLIC_URL   = 'https://pnk-alb-2013802348.us-east-1.elb.amazonaws.com'
         DEPLOY_USER  = 'deploy'
         NODE_OPTIONS = '--max-old-space-size=384'
     }
